@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>إلى فطوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<style>
+:root {
+  --c1: #e8d5f5;
+  --c2: #b8a0d8;
+  --c3: #7c5cbf;
+  --gold: #f5e6a3;
+  --deep: #06030f;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body, html {
+  width: 100%; height: 100%;
+  background: var(--deep);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  font-family: 'Amiri', serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+#dreamscape {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; z-index: 1;
+}
+#aurora {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%; z-index: 0;
+  overflow: hidden;
+}
+.aurora-band {
+  position: absolute;
+  width: 200%; height: 60%;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0;
+  animation: auroraFloat 30s infinite ease-in-out;
+}
+.aurora-band:nth-child(1) {
+  background: radial-gradient(ellipse, rgba(120,60,200,0.15) 0%, transparent 70%);
+  top: -10%; left: -50%;
+  animation-delay: 0s; animation-duration: 28s;
+}
+.aurora-band:nth-child(2) {
+  background: radial-gradient(ellipse, rgba(200,150,255,0.1) 0%, transparent 70%);
+  top: 20%; left: -20%;
+  animation-delay: -10s; animation-duration: 35s;
+}
+.aurora-band:nth-child(3) {
+  background: radial-gradient(ellipse, rgba(80,40,160,0.12) 0%, transparent 70%);
+  top: 40%; left: -30%;
+  animation-delay: -20s; animation-duration: 40s;
+}
+@keyframes auroraFloat {
+  0%,100% { opacity: 0; transform: translateX(0) translateY(0) rotate(0deg); }
+  20% { opacity: 1; }
+  50% { opacity: 0.8; transform: translateX(30%) translateY(10%) rotate(5deg); }
+  80% { opacity: 1; }
+}
+.vignette {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(6,3,15,0.95) 100%);
+  z-index: 2; pointer-events: none;
+}
+#mist {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 3; pointer-events: none;
+  overflow: hidden;
+}
+.mist-layer {
+  position: absolute;
+  width: 300%; height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(180,140,255,0.025) 30%, rgba(220,180,255,0.04) 50%, rgba(180,140,255,0.025) 70%, transparent 100%);
+  animation: mistDrift 60s linear infinite;
+}
+.mist-layer:nth-child(2) { animation-duration: 90s; animation-delay: -30s; opacity: 0.5; }
+.mist-layer:nth-child(3) { animation-duration: 45s; animation-delay: -15s; opacity: 0.3; }
+@keyframes mistDrift { from { transform: translateX(-66%); } to { transform: translateX(0%); } }
+ 
+#entry-screen {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--deep);
+  z-index: 200;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  gap: 20px;
+  transition: opacity 5s ease;
+}
+.entry-glyph {
+  width: 80px; height: 80px;
+  position: relative; margin-bottom: 20px;
+}
+.entry-glyph svg {
+  width: 100%; height: 100%;
+  animation: glyphRotate 20s linear infinite;
+}
+@keyframes glyphRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.entry-inner-glyph {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,230,163,0.6), transparent);
+  animation: glyphPulse 4s ease-in-out infinite alternate;
+}
+@keyframes glyphPulse {
+  0% { box-shadow: 0 0 10px rgba(245,230,163,0.3); transform: translate(-50%,-50%) scale(0.8); }
+  100% { box-shadow: 0 0 30px rgba(245,230,163,0.7); transform: translate(-50%,-50%) scale(1.2); }
+}
+.enter-btn {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  color: var(--c1);
+  background: transparent;
+  border: none;
+  padding: 14px 48px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  letter-spacing: 0.05em;
+  transition: all 1s ease;
+}
+.enter-btn::before, .enter-btn::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,160,255,0.5), transparent);
+  transition: all 1s ease;
+}
+.enter-btn::before { top: 0; }
+.enter-btn::after { bottom: 0; }
+.enter-btn:hover { color: #fff; letter-spacing: 0.1em; }
+.enter-btn:hover::before, .enter-btn:hover::after {
+  background: linear-gradient(90deg, transparent, rgba(245,230,163,0.8), transparent);
+}
+ 
+#poetry-container {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  width: 88%; max-width: 820px;
+  pointer-events: none;
+}
+.poetry-line {
+  font-size: clamp(1.15rem, 4vw, 2rem);
+  color: var(--c1);
+  opacity: 0;
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  transition: opacity 3s ease, filter 3s ease, transform 12s ease;
+  filter: blur(20px);
+  white-space: normal;
+  line-height: 1.9;
+  font-style: italic;
+  text-shadow:
+    0 0 40px rgba(200,160,255,0.2),
+    0 0 80px rgba(200,160,255,0.1);
+}
+.poetry-line.active {
+  opacity: 0.92;
+  filter: blur(0px);
+  transform: translate(-50%, -50%) translateY(-6px);
+}
+.poetry-line.fading {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translate(-50%, -50%) translateY(-20px);
+}
+ 
+#fatoom-name {
+  font-family: 'Aref Ruqaa', serif;
+  font-size: clamp(3.5rem, 13vw, 7rem);
+  font-weight: 700;
+  color: transparent;
+  background-image: linear-gradient(135deg, #f5e6a3 0%, #e8c96e 25%, #fff8e0 50%, #e8c96e 75%, #f5e6a3 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition: opacity 8s ease, filter 8s ease, transform 10s cubic-bezier(0.23, 1, 0.32, 1);
+  filter: blur(30px);
+  white-space: nowrap;
+}
+#fatoom-name.reveal {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05);
+  filter: blur(0px);
+  animation: goldShine 8s linear infinite, nameFloat 12s ease-in-out infinite alternate;
+}
+@keyframes goldShine { to { background-position: 300% center; } }
+@keyframes nameFloat {
+  0% { transform: translate(-50%, -50%) scale(1.05) translateY(0); }
+  100% { transform: translate(-50%, -50%) scale(1.05) translateY(-18px); }
+}
+.subtitle {
+  font-family: 'Amiri', serif;
+  font-size: clamp(0.85rem, 2.8vw, 1.3rem);
+  color: rgba(232,213,245,0.6);
+  margin-top: clamp(65px, 14vw, 120px);
+  font-style: italic;
+  white-space: normal;
+  max-width: 80vw;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 6s ease 3s, filter 6s ease 3s;
+  letter-spacing: 0.02em;
+}
+.subtitle.reveal { opacity: 0.7; filter: blur(0); }
+ 
+.sacred-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 8s ease 2s;
+  z-index: 5;
+  width: min(600px, 92vmin);
+  height: min(600px, 92vmin);
+}
+.sacred-ring.reveal { opacity: 1; }
+ 
+.floating-rune {
+  position: absolute;
+  font-family: 'Amiri', serif;
+  color: rgba(200,160,255,0.12);
+  pointer-events: none;
+  z-index: 4;
+  animation: runeFloat linear infinite;
+  font-size: 1.2rem;
+}
+@keyframes runeFloat {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-120vh) rotate(360deg); }
+}
+</style>
+</head>
+<body>
+ 
+<div id="entry-screen">
+  <div class="entry-glyph">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="45" stroke="rgba(200,160,255,0.2)" stroke-width="0.5"/>
+      <circle cx="50" cy="50" r="35" stroke="rgba(200,160,255,0.15)" stroke-width="0.5" stroke-dasharray="4 8"/>
+      <circle cx="50" cy="50" r="25" stroke="rgba(245,230,163,0.2)" stroke-width="0.5"/>
+      <path d="M50 5 L50 95 M5 50 L95 50" stroke="rgba(200,160,255,0.1)" stroke-width="0.5"/>
+      <path d="M14 14 L86 86 M86 14 L14 86" stroke="rgba(200,160,255,0.08)" stroke-width="0.5"/>
+      <circle cx="50" cy="50" r="3" fill="rgba(245,230,163,0.5)"/>
+    </svg>
+    <div class="entry-inner-glyph"></div>
+  </div>
+  <button class="enter-btn" id="start-btn">ادخلي إلى العالم</button>
+</div>
+ 
+<div id="aurora">
+  <div class="aurora-band"></div>
+  <div class="aurora-band"></div>
+  <div class="aurora-band"></div>
+</div>
+ 
+<canvas id="dreamscape"></canvas>
+ 
+<div id="mist">
+  <div class="mist-layer"></div>
+  <div class="mist-layer"></div>
+  <div class="mist-layer"></div>
+</div>
+ 
+<div class="vignette"></div>
+ 
+<svg class="sacred-ring" id="sacredRing" viewBox="0 0 600 600">
+  <circle cx="300" cy="300" r="260" stroke="rgba(200,160,255,0.05)" stroke-width="1" fill="none"/>
+  <circle cx="300" cy="300" r="240" stroke="rgba(245,230,163,0.06)" stroke-width="0.5" stroke-dasharray="2 12" fill="none">
+    <animateTransform attributeName="transform" type="rotate" from="0 300 300" to="360 300 300" dur="120s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="300" cy="300" r="220" stroke="rgba(200,160,255,0.04)" stroke-width="0.5" fill="none"/>
+  <circle cx="300" cy="300" r="200" stroke="rgba(245,230,163,0.05)" stroke-width="0.5" stroke-dasharray="1 20" fill="none">
+    <animateTransform attributeName="transform" type="rotate" from="360 300 300" to="0 300 300" dur="80s" repeatCount="indefinite"/>
+  </circle>
+  <g stroke="rgba(200,160,255,0.04)" stroke-width="0.5" fill="none">
+    <line x1="300" y1="40" x2="300" y2="560"/>
+    <line x1="40" y1="300" x2="560" y2="300"/>
+    <line x1="116" y1="116" x2="484" y2="484"/>
+    <line x1="484" y1="116" x2="116" y2="484"/>
+  </g>
+</svg>
+ 
+<div id="poetry-container">
+  <div class="poetry-line">أغمضي عينيكِ... واتركي الكون يتنفس معكِ</div>
+  <div class="poetry-line">بين طيات الليل، أسمع صوتاً يشبهك</div>
+  <div class="poetry-line">هدوءٌ يسبقكِ، وضوءٌ يتبعكِ أينما كنتِ</div>
+  <div class="poetry-line">الأرواح الجميلة تعرف بعضها... وإن بعُد المكان</div>
+  <div class="poetry-line">بحثتُ في كل الكلمات، فلم أجد ما يليق بكِ</div>
+  <div class="poetry-line">فأدركتُ أن بعض الأشياء أكبر من الحروف</div>
+  <div class="poetry-line">أنتِ ليستِ لحظةً عابرة في هذا الكون...</div>
+  <div class="poetry-line">أنتِ السكينة التي لا يعرفها إلا من أحبّ</div>
+  <div class="poetry-line">يا من تسكن الأشياء الهادئة كلها...</div>
+  <div id="fatoom-name">فطوم<div class="subtitle">نور يسكن قلوب من يعرفونها</div></div>
+</div>
+ 
+<script>
+const canvas = document.getElementById('dreamscape');
+const ctx = canvas.getContext('2d');
+let width, height, hue = 220;
+let particles = [], dustParticles = [];
+let mouse = { x: -2000, y: -2000 };
+let time = 0;
+ 
+function resize() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+ 
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+window.addEventListener('touchmove', e => {
+  e.preventDefault();
+  mouse.x = e.touches[0].clientX;
+  mouse.y = e.touches[0].clientY;
+}, { passive: false });
+window.addEventListener('mousedown', e => createBurst(e.clientX, e.clientY));
+window.addEventListener('touchstart', e => createBurst(e.touches[0].clientX, e.touches[0].clientY));
+ 
+class Star {
+  constructor() { this.reset(true); }
+  reset(init = false) {
+    this.x = Math.random() * width;
+    this.y = init ? Math.random() * height : Math.random() * height;
+    this.size = Math.random() * 1.2 + 0.1;
+    this.baseX = this.x;
+    this.baseY = this.y;
+    this.density = Math.random() * 12 + 2;
+    this.angle = Math.random() * Math.PI * 2;
+    this.speed = Math.random() * 0.003 + 0.0005;
+    this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+    this.twinkleOffset = Math.random() * Math.PI * 2;
+    this.h = hue + Math.random() * 60 - 30;
+    this.s = 60 + Math.random() * 30;
+    this.l = 65 + Math.random() * 25;
+    this.alpha = 0.3 + Math.random() * 0.5;
+  }
+  update() {
+    this.angle += this.speed;
+    this.y += Math.sin(this.angle) * 0.15;
+    this.x += Math.cos(this.angle * 0.7) * 0.1;
+    const twinkle = Math.sin(time * this.twinkleSpeed + this.twinkleOffset);
+    this.currentAlpha = this.alpha * (0.6 + twinkle * 0.4);
+    const dx = mouse.x - this.x, dy = mouse.y - this.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const maxD = 180;
+    if (dist < maxD) {
+      const f = (maxD - dist) / maxD;
+      this.x -= (dx / dist) * f * this.density * 0.35;
+      this.y -= (dy / dist) * f * this.density * 0.35;
+    } else {
+      this.x += (this.baseX - this.x) * 0.008;
+      this.y += (this.baseY - this.y) * 0.008;
+    }
+    if (this.y < -10) this.y = height + 10;
+    if (this.y > height + 10) this.y = -10;
+    if (this.x < -10) this.x = width + 10;
+    if (this.x > width + 10) this.x = -10;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.currentAlpha;
+    ctx.shadowBlur = this.size > 0.8 ? 12 : 5;
+    ctx.shadowColor = `hsl(${this.h}, ${this.s}%, ${this.l}%)`;
+    ctx.fillStyle = `hsl(${this.h}, ${this.s}%, ${this.l}%)`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+ 
+class BurstParticle {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3 + 0.5;
+    this.vx = Math.cos(angle) * speed;
+    this.vy = Math.sin(angle) * speed - Math.random() * 2;
+    this.size = Math.random() * 2 + 0.5;
+    this.life = 1;
+    this.decay = Math.random() * 0.015 + 0.008;
+    this.isGold = Math.random() > 0.5;
+    this.h = this.isGold ? 45 + Math.random() * 20 : 270 + Math.random() * 40;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.04;
+    this.vx *= 0.99;
+    this.life -= this.decay;
+    this.size *= 0.985;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.life * 0.9;
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = `hsl(${this.h}, 90%, 70%)`;
+    ctx.fillStyle = `hsl(${this.h}, 90%, 75%)`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+ 
+function createBurst(x, y) {
+  for (let i = 0; i < 30; i++) dustParticles.push(new BurstParticle(x, y));
+  playChime();
+}
+ 
+function initStars() {
+  particles = [];
+  const n = Math.floor((width * height) / 8000);
+  for (let i = 0; i < n; i++) particles.push(new Star());
+}
+ 
+function drawConnections() {
+  const maxD = 130;
+  for (let a = 0; a < particles.length; a++) {
+    for (let b = a + 1; b < particles.length; b++) {
+      const dx = particles[a].x - particles[b].x;
+      const dy = particles[a].y - particles[b].y;
+      const d = dx*dx + dy*dy;
+      if (d < maxD * maxD) {
+        const alpha = (1 - d / (maxD * maxD)) * 0.06;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = `hsl(${hue + 20}, 60%, 70%)`;
+        ctx.lineWidth = 0.4;
+        ctx.beginPath();
+        ctx.moveTo(particles[a].x, particles[a].y);
+        ctx.lineTo(particles[b].x, particles[b].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+}
+ 
+function spawnRune() {
+  const runes = ['✦','✧','⋆','·','∗','✵','✴','✶','⁂','⊹'];
+  const el = document.createElement('div');
+  el.className = 'floating-rune';
+  el.textContent = runes[Math.floor(Math.random() * runes.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.bottom = '-30px';
+  const dur = 25 + Math.random() * 35;
+  el.style.animationDuration = dur + 's';
+  el.style.animationDelay = '0s';
+  el.style.fontSize = (0.7 + Math.random() * 1.2) + 'rem';
+  el.style.opacity = (0.05 + Math.random() * 0.12).toString();
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), (dur + 1) * 1000);
+}
+ 
+function animate() {
+  time++;
+  hue += 0.008;
+  ctx.clearRect(0, 0, width, height);
+  for (const p of particles) { p.h = hue + (p.h - hue) * 0.999; p.update(); p.draw(); }
+  drawConnections();
+  for (let i = dustParticles.length - 1; i >= 0; i--) {
+    dustParticles[i].update();
+    dustParticles[i].draw();
+    if (dustParticles[i].life <= 0) dustParticles.splice(i, 1);
+  }
+  requestAnimationFrame(animate);
+}
+ 
+initStars();
+animate();
+setInterval(spawnRune, 3000);
+ 
+let synths = {}, started = false;
+ 
+async function initAudio() {
+  if (started) return;
+  started = true;
+  await Tone.start();
+ 
+  const hall = new Tone.Reverb({ decay: 18, preDelay: 0.3, wet: 0.9 }).toDestination();
+  const shimmer = new Tone.Chorus(0.4, 6, 0.8).connect(hall).start();
+  const delay = new Tone.PingPongDelay("8n", 0.3).connect(shimmer);
+  const filter = new Tone.Filter({ frequency: 1800, type: "lowpass", rolloff: -24 }).connect(delay);
+  const lfo = new Tone.LFO({ frequency: 0.03, min: 800, max: 2200 }).connect(filter.frequency).start();
+ 
+  const pad = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: "sine" },
+    envelope: { attack: 6, decay: 6, sustain: 1, release: 14 }
+  }).connect(filter);
+  pad.volume.value = -18;
+  synths.pad = pad;
+ 
+  const ethereal = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: "fatsine", count: 3, spread: 8 },
+    envelope: { attack: 8, decay: 8, sustain: 0.8, release: 16 }
+  }).connect(hall);
+  ethereal.volume.value = -24;
+  synths.ethereal = ethereal;
+ 
+  const chime = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: "triangle" },
+    envelope: { attack: 0.01, decay: 3.5, sustain: 0, release: 6 }
+  }).connect(hall);
+  chime.volume.value = -20;
+  synths.chime = chime;
+ 
+  const breath = new Tone.NoiseSynth({
+    noise: { type: "pink" },
+    envelope: { attack: 4, decay: 6, sustain: 0.2, release: 8 }
+  }).connect(new Tone.Filter(400, "lowpass").connect(hall));
+  breath.volume.value = -40;
+  synths.breath = breath;
+ 
+  const seq = [
+    ["D3","F#3","A3","C#4"],
+    ["G3","B3","D4","F#4"],
+    ["A3","C#4","E4","G#4"],
+    ["E3","G#3","B3","D#4"],
+    ["F#3","A3","C#4","E4"],
+    ["B2","D#3","F#3","A3"],
+  ];
+  let idx = 0;
+  Tone.Transport.scheduleRepeat(t => {
+    pad.triggerAttackRelease(seq[idx], "4m", t);
+    const high = seq[idx].map(n => Tone.Frequency(n).transpose(12).toNote());
+    ethereal.triggerAttackRelease(high, "6m", t);
+    idx = (idx + 1) % seq.length;
+    if (idx % 2 === 0) breath.triggerAttackRelease("2n", t);
+  }, "4m");
+ 
+  Tone.Transport.bpm.value = 18;
+  Tone.Transport.start();
+}
+ 
+function playChime() {
+  if (!synths.chime) return;
+  const angels = ["C5","E5","G5","A5","B5","D6","E6","G6"];
+  const note = angels[Math.floor(Math.random() * angels.length)];
+  synths.chime.triggerAttackRelease(note, "2n");
+  setTimeout(() => {
+    const n2 = angels[Math.floor(Math.random() * angels.length)];
+    synths.chime.triggerAttackRelease(n2, "2n");
+  }, 300 + Math.random() * 600);
+}
+ 
+const lines = document.querySelectorAll('.poetry-line');
+const nameEl = document.getElementById('fatoom-name');
+const subtitleEl = document.querySelector('.subtitle');
+const ringEl = document.getElementById('sacredRing');
+ 
+function runPoetry() {
+  let delay = 2500;
+  const show = 9000;
+  const gap = 3000;
+  lines.forEach(line => {
+    if (line.id === 'fatoom-name') return;
+    setTimeout(() => line.classList.add('active'), delay);
+    setTimeout(() => { line.classList.remove('active'); line.classList.add('fading'); }, delay + show);
+    setTimeout(() => line.classList.remove('fading'), delay + show + 2000);
+    delay += show + gap;
+  });
+  setTimeout(() => {
+    nameEl.classList.add('reveal');
+    subtitleEl.classList.add('reveal');
+    ringEl.classList.add('reveal');
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => {
+        const angle = (i / 6) * Math.PI * 2;
+        const cx = width/2 + Math.cos(angle) * 120;
+        const cy = height/2 + Math.sin(angle) * 120;
+        createBurst(cx, cy);
+      }, i * 600);
+    }
+    if (synths.pad) synths.pad.volume.rampTo(-10, 12);
+  }, delay + 2000);
+}
+ 
+document.getElementById('start-btn').addEventListener('click', async () => {
+  const entry = document.getElementById('entry-screen');
+  entry.style.opacity = '0';
+  setTimeout(() => entry.style.display = 'none', 5000);
+  await initAudio();
+  runPoetry();
+});
+</script>
+</body>
+</html>
